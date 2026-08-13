@@ -2,7 +2,7 @@ actions:
   - name: approveStep
     definition:
       kind: synchronous
-      handler: https://local.functions.local.nhost.run/v1/approveStep
+      handler: '{{NHOST_FUNCTIONS_URL}}/approveStep'
       forward_client_headers: true
       headers:
         - name: x-hasura-admin-secret
@@ -12,7 +12,7 @@ actions:
   - name: createWorkflowStep
     definition:
       kind: synchronous
-      handler: https://local.functions.local.nhost.run/v1/createWorkflowStep
+      handler: '{{NHOST_FUNCTIONS_URL}}/createWorkflowStep'
       forward_client_headers: true
       headers:
         - name: x-hasura-admin-secret
@@ -22,7 +22,7 @@ actions:
   - name: createWorkflowTrigger
     definition:
       kind: synchronous
-      handler: https://local.functions.local.nhost.run/v1/createWorkflowTrigger
+      handler: '{{NHOST_FUNCTIONS_URL}}/createWorkflowTrigger'
       forward_client_headers: true
       headers:
         - name: x-hasura-admin-secret
@@ -32,14 +32,14 @@ actions:
   - name: startRunViaWebhook
     definition:
       kind: synchronous
-      handler: https://local.functions.local.nhost.run/v1/startRunViaWebhook
+      handler: '{{NHOST_FUNCTIONS_URL}}/startRunViaWebhook'
       headers:
         - name: x-hasura-admin-secret
           value_from_env: NHOST_ADMIN_SECRET
   - name: triggerWorkflowRun
     definition:
       kind: synchronous
-      handler: https://local.functions.local.nhost.run/v1/triggerWorkflowRun
+      handler: '{{NHOST_FUNCTIONS_URL}}/triggerWorkflowRun'
       forward_client_headers: true
     permissions:
       - role: user
