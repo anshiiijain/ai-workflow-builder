@@ -1,6 +1,6 @@
 import { GraphQLClient, gql } from 'graphql-request';
 
-const endpoint = process.env.HASURA_GRAPHQL_GRAPHQL_URL!;
+const endpoint = process.env.NHOST_GRAPHQL_URL!;
 const adminSecret = process.env.NHOST_ADMIN_SECRET!;
 
 export const adminClient = new GraphQLClient(endpoint, {
